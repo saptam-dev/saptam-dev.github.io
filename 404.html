@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | Saptam Deb</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply a saved theme before first paint
+    try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top wrap">
+    <a class="name" href="/">Saptam Deb</a>
+    <nav aria-label="Main">
+      <a href="/#work">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="/#skills">Skills</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <fieldset class="theme" hidden>
+      <legend class="sr">Color theme</legend>
+      <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+      <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      <label><input type="radio" name="theme" value="system" checked><span>System</span></label>
+    </fieldset>
+  </header>
+
+  <main id="main">
+    <section class="case wrap">
+      <h1>This page doesn’t exist</h1>
+      <p class="lead">The link may be old, or the address may have a typo. Everything on this site is one click from the home page.</p>
+      <p class="actions">
+        <a class="button" href="/">Go to the home page</a>
+        <a class="button quiet" href="/#work">See my work</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap"><p>© 2026 Saptam Deb</p></footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

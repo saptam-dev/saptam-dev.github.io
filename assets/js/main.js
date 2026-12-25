@@ -27,6 +27,7 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Back to top button: appears after scrolling down
 (function () {
   var button = document.querySelector(".to-top");
+  if (!button) return;
   function update() { button.classList.toggle("show", window.scrollY > 500); }
   window.addEventListener("scroll", update, { passive: true });
   update();
@@ -35,7 +36,7 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Screenshot viewer. Without JavaScript the links open the image itself.
 (function () {
   var viewer = document.querySelector(".viewer");
-  if (!viewer.showModal) return;
+  if (!viewer || !viewer.showModal) return;
   var image = viewer.querySelector("img");
 
   document.querySelectorAll("[data-zoom]").forEach(function (link) {
