@@ -55,6 +55,7 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Review slider: swipe, scroll or arrow keys work on their own; this adds the buttons
 (function () {
   var slider = document.querySelector(".slider");
+  if (!slider) return;
   var box = document.querySelector(".slide-buttons");
   var buttons = box.querySelectorAll("button");
   box.hidden = false;
