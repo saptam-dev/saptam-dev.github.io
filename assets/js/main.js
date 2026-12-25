@@ -52,27 +52,65 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   });
 })();
 
-// Scroll reveal: blocks ease in once as they enter the screen.
-// Nothing is hidden beforehand, so content stays readable if this never runs.
+// Skeleton loading: placeholder shapes stand in for a block until its fonts and
+// images are ready. A block gets its skeleton just before it enters the screen,
+// so anything not reached yet stays normal for printing, search and screen readers.
 (function () {
-  if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
-  var firstPass = true;
+  var MIN_TIME = 600;  // shortest time a skeleton shows, so it never just flickers
+  var MAX_TIME = 4000; // show the content by then, even on a slow connection
+  var TEXT = "h1, h3, h4, dt, dd, blockquote, figcaption, .row > p, .role, .when, .lead, li:not(.plugin), .plugin > p:not(.meta), .feature-text p, .links a, .meta > *";
 
-  var observer = new IntersectionObserver(function (entries) {
-    var order = 0;
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      observer.unobserve(entry.target);
-      if (firstPass || reducedMotion.matches) return; // already on screen at load
-      entry.target.animate(
-        [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
-        { duration: 500, delay: order++ * 80, easing: "cubic-bezier(.2, .7, .2, 1)", fill: "backwards" }
-      );
+  var root = document.documentElement;
+  var blocks = document.querySelectorAll("[data-sk]");
+
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, ms); }); }
+
+  function imageReady(img) {
+    if (img.complete) return Promise.resolve();
+    return new Promise(function (done) {
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", done, { once: true });
     });
-    firstPass = false;
-  });
+  }
 
-  document.querySelectorAll(".feature, .plugin, .quotes figure, .row, .skills").forEach(function (block) {
-    observer.observe(block);
-  });
+  function load(block) {
+    var bars = [];
+    block.querySelectorAll(TEXT).forEach(function (el) {
+      // Inline bars follow each line of the real text
+      if (el.matches(".links a, .meta > *")) {
+        el.classList.add("sk-bar");
+        bars.push(function () { el.classList.remove("sk-bar"); if (!el.classList.length) el.removeAttribute("class"); });
+        return;
+      }
+      var bar = document.createElement("span");
+      bar.className = "sk-bar";
+      bar.append.apply(bar, el.childNodes);
+      el.append(bar);
+      bars.push(function () { bar.replaceWith.apply(bar, bar.childNodes); });
+    });
+    block.classList.add("sk");
+
+    var ready = Promise.all([document.fonts ? document.fonts.ready : null].concat(
+      Array.prototype.map.call(block.querySelectorAll("img"), imageReady)
+    ));
+    Promise.all([wait(MIN_TIME), Promise.race([ready, wait(MAX_TIME)])]).then(function () {
+      block.classList.remove("sk");
+      bars.forEach(function (clear) { clear(); });
+      if (block.animate) block.animate([{ opacity: .15 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+    });
+  }
+
+  if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        load(entry.target);
+      });
+      root.classList.remove("preload");
+    }, { rootMargin: "0px 0px 80px 0px" });
+    blocks.forEach(function (block) { observer.observe(block); });
+  } else {
+    root.classList.remove("preload");
+  }
 })();

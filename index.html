@@ -17,6 +17,11 @@
   <script>
     // Apply a saved theme before first paint
     try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+    // Hold the first paint for the skeletons in main.js, but never for long
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("preload");
+      setTimeout(function () { document.documentElement.classList.remove("preload"); }, 2500);
+    }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +51,7 @@
   </header>
 
   <main id="main">
-    <section class="hero wrap">
+    <section class="hero wrap" data-sk>
       <div class="hero-text">
         <h1>I build web software that businesses run on.</h1>
         <p class="lead">I’m a full-stack software engineer with 8+ years in PHP, CodeIgniter and MySQL. I develop the frontend and backend of RISE CRM at FairSketch, and I founded SketchCode, which makes plugins for it.</p>
@@ -64,7 +69,7 @@
     </section>
 
     <section class="facts wrap" aria-label="Key numbers">
-      <dl>
+      <dl data-sk>
         <div><dt>years building web applications</dt><dd>8+</dd></div>
         <div><dt>SketchCode plugin sales</dt><dd>683</dd></div>
         <div><dt>plugins published</dt><dd>7</dd></div>
@@ -76,7 +81,7 @@
     <section id="work" class="wrap">
       <h2>Work</h2>
 
-      <article class="feature">
+      <article class="feature" data-sk>
         <a class="shot big" href="assets/img/rise-crm-1600.webp" data-zoom>
             <img src="assets/img/rise-crm-800.webp" srcset="assets/img/rise-crm-800.webp 800w, assets/img/rise-crm-1600.webp 1600w" sizes="(min-width: 1160px) 1100px, 100vw" width="1600" height="900" loading="lazy" alt="RISE CRM dashboard with projects, invoices, income and tasks">
           </a>
@@ -103,7 +108,7 @@
         <p>My own business. I take each plugin from requirements through design, code and documentation to release and support.</p>
       </div>
       <ul class="plugins">
-        <li class="plugin">
+        <li class="plugin" data-sk>
           <a class="shot" href="assets/img/password-manager-1600.webp" data-zoom>
             <img src="assets/img/password-manager-800.webp" srcset="assets/img/password-manager-800.webp 800w, assets/img/password-manager-1600.webp 1600w" sizes="(min-width: 760px) 540px, 100vw" width="1600" height="900" loading="lazy" alt="Passwords list with categories, related projects and sharing">
           </a>
@@ -111,7 +116,7 @@
           <p>Teams share logins, cards and software licenses with the right people, by role, client or project. My best-selling plugin.</p>
           <p class="meta"><span>229 sales</span> <a href="https://codecanyon.net/item/password-manager-for-rise-crm/34889028">View Password Manager on CodeCanyon</a></p>
         </li>
-        <li class="plugin">
+        <li class="plugin" data-sk>
           <a class="shot" href="assets/img/sms-notification-1600.webp" data-zoom>
             <img src="assets/img/sms-notification-800.webp" srcset="assets/img/sms-notification-800.webp 800w, assets/img/sms-notification-1600.webp 1600w" sizes="(min-width: 760px) 540px, 100vw" width="1600" height="900" loading="lazy" alt="SMS delivery log with event, recipient and status">
           </a>
@@ -119,7 +124,7 @@
           <p>Sends RISE notifications to team members and customers as text messages through Twilio.</p>
           <p class="meta"><span>131 sales</span> <a href="https://codecanyon.net/item/sms-notification-for-rise-crm/33402722">View SMS Notification on CodeCanyon</a></p>
         </li>
-        <li class="plugin">
+        <li class="plugin" data-sk>
           <a class="shot" href="assets/img/assets-management-1600.webp" data-zoom>
             <img src="assets/img/assets-management-800.webp" srcset="assets/img/assets-management-800.webp 800w, assets/img/assets-management-1600.webp 1600w" sizes="(min-width: 760px) 540px, 100vw" width="1600" height="900" loading="lazy" alt="Assets list with category, location, status and warranty">
           </a>
@@ -127,7 +132,7 @@
           <p>Tracks company equipment: who holds it, where it is, its warranty, and what is lost or broken.</p>
           <p class="meta"><span>109 sales</span> <a href="https://codecanyon.net/item/assets-management-for-rise-crm/39655540">View Assets Management on CodeCanyon</a></p>
         </li>
-        <li class="plugin">
+        <li class="plugin" data-sk>
           <a class="shot" href="assets/img/recruitment-management-1600.webp" data-zoom>
             <img src="assets/img/recruitment-management-800.webp" srcset="assets/img/recruitment-management-800.webp 800w, assets/img/recruitment-management-1600.webp 1600w" sizes="(min-width: 760px) 540px, 100vw" width="1600" height="900" loading="lazy" alt="Candidates for one job with their stage, rating and source">
           </a>
@@ -135,7 +140,7 @@
           <p>Runs hiring inside the CRM, from a public job page to candidates, recruiters and hiring stages.</p>
           <p class="meta"><span>80 sales</span> <a href="https://codecanyon.net/item/recruitment-management-for-rise-crm/39786006">View Recruitment Management on CodeCanyon</a></p>
         </li>
-        <li class="plugin">
+        <li class="plugin" data-sk>
           <a class="shot" href="assets/img/custom-css-1600.webp" data-zoom>
             <img src="assets/img/custom-css-800.webp" srcset="assets/img/custom-css-800.webp 800w, assets/img/custom-css-1600.webp 1600w" sizes="(min-width: 760px) 540px, 100vw" width="1600" height="900" loading="lazy" alt="Custom CSS editor inside RISE CRM settings">
           </a>
@@ -143,7 +148,7 @@
           <p>A code editor inside RISE for restyling it without touching core files, so changes survive updates.</p>
           <p class="meta"><span>80 sales</span> <a href="https://codecanyon.net/item/custom-css-for-rise-crm/47207454">View Custom CSS on CodeCanyon</a></p>
         </li>
-        <li class="plugin">
+        <li class="plugin" data-sk>
           <a class="shot" href="assets/img/poll-manager-1600.webp" data-zoom>
             <img src="assets/img/poll-manager-800.webp" srcset="assets/img/poll-manager-800.webp 800w, assets/img/poll-manager-1600.webp 1600w" sizes="(min-width: 760px) 540px, 100vw" width="1600" height="900" loading="lazy" alt="Poll results with vote counts per answer">
           </a>
@@ -158,15 +163,15 @@
     <section class="wrap reviews" aria-labelledby="reviews-title">
       <h2 id="reviews-title">What buyers say</h2>
       <div class="quotes">
-        <figure>
+        <figure data-sk>
           <blockquote>“My issue was solved in no time.”</blockquote>
           <figcaption>fixit4u, on <a href="https://codecanyon.net/item/sms-notification-for-rise-crm/reviews/33402722">SMS Notification</a></figcaption>
         </figure>
-        <figure>
+        <figure data-sk>
           <blockquote>“The author is super responsive with support.”</blockquote>
           <figcaption>Kingston_27, on <a href="https://codecanyon.net/item/poll-manager-for-rise-crm/reviews/33478420">Poll Manager</a></figcaption>
         </figure>
-        <figure>
+        <figure data-sk>
           <blockquote>“Exactly what I was looking for.”</blockquote>
           <figcaption>yannanderson, on <a href="https://codecanyon.net/item/custom-css-for-rise-crm/reviews/47207454">Custom CSS</a></figcaption>
         </figure>
@@ -175,7 +180,7 @@
 
     <section id="experience" class="wrap">
       <h2>Experience</h2>
-      <article class="row">
+      <article class="row" data-sk>
         <div>
           <h3>FairSketch</h3>
           <p class="role">Senior Software Engineer</p>
@@ -189,7 +194,7 @@
           <li>Delivered e-commerce sites, dashboards and custom business applications for clients.</li>
         </ul>
       </article>
-      <article class="row">
+      <article class="row" data-sk>
         <div>
           <h3>SketchCode</h3>
           <p class="role">Founder and Lead Software Developer</p>
@@ -206,7 +211,7 @@
 
     <section id="skills" class="wrap">
       <h2>Skills</h2>
-      <dl class="skills">
+      <dl class="skills" data-sk>
         <div><dt>Backend</dt><dd>PHP, CodeIgniter, object-oriented programming, REST APIs, Node.js</dd></div>
         <div><dt>Frontend</dt><dd>JavaScript, jQuery, React, Next.js, HTML5, CSS3, SCSS, Bootstrap</dd></div>
         <div><dt>Mobile</dt><dd>React Native</dd></div>
@@ -220,11 +225,11 @@
 
     <section id="education" class="wrap">
       <h2>Education</h2>
-      <article class="row">
+      <article class="row" data-sk>
         <div><h3>BSc in Computer Science and Engineering</h3><p class="when">2019 to 2023</p></div>
         <p>Northern University of Business and Technology, Khulna</p>
       </article>
-      <article class="row">
+      <article class="row" data-sk>
         <div><h3>Diploma in Computer Science and Technology</h3><p class="when">2014 to 2018</p></div>
         <p>Jashore Polytechnic Institute, Jashore</p>
       </article>
@@ -255,6 +260,6 @@
     <form method="dialog"><button>Close</button></form>
     <img alt="">
   </dialog>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js" defer onerror="document.documentElement.classList.remove('preload')"></script>
 </body>
 </html>
