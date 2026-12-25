@@ -84,7 +84,7 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 (function () {
   var MIN_TIME = 600;  // shortest time a skeleton shows, so it never just flickers
   var MAX_TIME = 4000; // show the content by then, even on a slow connection
-  var TEXT = "h1, h3, h4, dt, dd, blockquote, figcaption, .row > p, .role, .when, .lead, li:not([class]), .plugin > p:not(.meta), .feature-text p, .links a, .meta > *";
+  var TEXT = "h1, h3, h4, dt, dd, blockquote, figcaption, .row > p, .role, .when, .lead, .open, li:not([class]), .plugin > p:not(.meta), .feature-text p:not(.links), .links a, .meta > *";
 
   var root = document.documentElement;
   var blocks = document.querySelectorAll("[data-sk]");

@@ -76,6 +76,7 @@ nav a:hover { text-decoration: underline; }
 .hero { display: grid; gap: 2.5rem; padding-block: 2rem 3.5rem; }
 h1 { font-size: clamp(2.4rem, 1.4rem + 4.2vw, 4.25rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.04; }
 .lead { margin-top: 1.5rem; font-size: 1.1875rem; max-width: 36em; }
+.open { margin-top: 1rem; max-width: 40em; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .button { padding: .7rem 1.35rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
 .button.quiet { background: transparent; color: var(--accent); }
@@ -106,6 +107,7 @@ h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -.01em; }
 .feature-text p + p, .feature-text ul + p { margin-top: .9rem; }
 .feature-text ul { margin-top: .5rem; }
 .feature h3 { font-size: 1.75rem; }
+.feature + .feature { margin-top: 4.5rem; }
 ul { padding-left: 1.15rem; }
 li + li { margin-top: .4rem; }
 li::marker { color: var(--accent); }
