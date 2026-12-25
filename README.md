@@ -1,6 +1,6 @@
 # saptam-dev.github.io
 
-Portfolio of Saptam Deb, software engineer. Live at https://saptam-dev.github.io
+Portfolio of Saptam Deb, senior software engineer. Live at https://saptam-dev.github.io
 
 Plain HTML, CSS and JavaScript. There is no build step: edit a file, commit, push.
 
@@ -8,6 +8,8 @@ Plain HTML, CSS and JavaScript. There is no build step: edit a file, commit, pus
 |---|---|
 | `index.html` | Main page content |
 | `password-manager.html` | Password Manager case study |
+| `404.html` | Page shown when a link is wrong |
+| `sitemap.xml`, `robots.txt` | Help search engines find the pages. Add new pages to the sitemap |
 | `assets/css/style.css` | Styles, with light and dark colours at the top |
 | `assets/js/main.js` | Theme switch and screenshot viewer |
 
