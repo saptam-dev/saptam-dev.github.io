@@ -52,13 +52,38 @@ var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   });
 })();
 
+// Review slider: swipe, scroll or arrow keys work on their own; this adds the buttons
+(function () {
+  var slider = document.querySelector(".slider");
+  var box = document.querySelector(".slide-buttons");
+  var buttons = box.querySelectorAll("button");
+  box.hidden = false;
+
+  function update() {
+    var end = slider.scrollWidth - slider.clientWidth;
+    buttons[0].disabled = slider.scrollLeft < 4;
+    buttons[1].disabled = slider.scrollLeft > end - 4;
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      // Move by as many whole cards as fit on screen
+      var step = slider.children[1].offsetLeft - slider.children[0].offsetLeft;
+      var cards = Math.max(1, Math.floor((slider.clientWidth + 30) / step));
+      slider.scrollBy({ left: button.dataset.slide * cards * step, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
+  });
+  slider.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
+
 // Skeleton loading: placeholder shapes stand in for a block until its fonts and
 // images are ready. A block gets its skeleton just before it enters the screen,
 // so anything not reached yet stays normal for printing, search and screen readers.
 (function () {
   var MIN_TIME = 600;  // shortest time a skeleton shows, so it never just flickers
   var MAX_TIME = 4000; // show the content by then, even on a slow connection
-  var TEXT = "h1, h3, h4, dt, dd, blockquote, figcaption, .row > p, .role, .when, .lead, li:not(.plugin), .plugin > p:not(.meta), .feature-text p, .links a, .meta > *";
+  var TEXT = "h1, h3, h4, dt, dd, blockquote, figcaption, .row > p, .role, .when, .lead, li:not([class]), .plugin > p:not(.meta), .feature-text p, .links a, .meta > *";
 
   var root = document.documentElement;
   var blocks = document.querySelectorAll("[data-sk]");
