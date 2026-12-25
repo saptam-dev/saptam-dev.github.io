@@ -4,6 +4,7 @@
   --bg: #f3f6fb;
   --surface: #ffffff;
   --band: #d3dff0;
+  --skeleton: #d6e0ed;
   --ink: #24171d;
   --muted: #5b5160;
   --line: #cfd8e6;
@@ -16,6 +17,7 @@
     --bg: #17131a;
     --surface: #211b25;
     --band: #2b2230;
+    --skeleton: #342b3a;
     --ink: #f1edf2;
     --muted: #b5abb9;
     --line: #3a313f;
@@ -28,6 +30,7 @@
   --bg: #17131a;
   --surface: #211b25;
   --band: #2b2230;
+  --skeleton: #342b3a;
   --ink: #f1edf2;
   --muted: #b5abb9;
   --line: #3a313f;
@@ -159,14 +162,23 @@ footer { padding-block: 1.75rem; color: var(--muted); font-size: .9375rem; }
   nav { order: 3; width: 100%; justify-content: space-between; gap: .75rem; }
 }
 
+/* Skeleton loading: main.js adds .sk to a block until its fonts and images are ready.
+   Bars sit behind the real, transparent text, so nothing moves when it appears. */
+.preload [data-sk] { visibility: hidden; }
+.sk { position: relative; overflow: clip; }
+.sk::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 30%, var(--bg) 50%, transparent 70%); opacity: .65; transform: translateX(-100%); animation: shine 1.2s ease-in-out infinite; }
+.sk .sk-bar { color: transparent; text-decoration-color: transparent; background: linear-gradient(var(--skeleton), var(--skeleton)) center / 100% 58% no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sk .sk-bar * { color: transparent; text-decoration-color: transparent; }
+.sk .button { transition: none; border-color: transparent; background: var(--skeleton); color: transparent; }
+.sk li::marker { color: transparent; }
+.sk .shot { background: var(--skeleton); border-color: transparent; }
+.sk .shot img { opacity: 0; }
+.sk .portrait { background: var(--skeleton); object-position: -9999px 0; }
+@keyframes shine { to { transform: translateX(100%); } }
+
 /* Motion: small and quick, and only for visitors who have not asked for less */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-
-  .hero-text > *, .portrait { animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
-  .hero-text > :nth-child(2) { animation-delay: .07s; }
-  .hero-text > :nth-child(3), .portrait { animation-delay: .14s; }
-  .hero-text > :nth-child(4) { animation-delay: .21s; }
 
   .button, .theme span { transition: background-color .18s, color .18s; }
   .shot { transition: border-color .2s; }
@@ -178,5 +190,4 @@ footer { padding-block: 1.75rem; color: var(--muted); font-size: .9375rem; }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .shot:hover img { transform: scale(1.02); }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes appear { from { opacity: 0; } }
