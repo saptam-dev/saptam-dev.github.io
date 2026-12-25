@@ -17,6 +17,14 @@
   });
 })();
 
+// Back to top button: appears after scrolling down
+(function () {
+  var button = document.querySelector(".to-top");
+  function update() { button.classList.toggle("show", window.scrollY > 500); }
+  window.addEventListener("scroll", update, { passive: true });
+  update();
+})();
+
 // Screenshot viewer. Without JavaScript the links open the image itself.
 (function () {
   var viewer = document.querySelector(".viewer");
