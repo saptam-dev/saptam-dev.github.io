@@ -14,3 +14,5 @@ Plain HTML, CSS and JavaScript. There is no build step: edit a file, commit, pus
 | `assets/js/main.js` | Theme switch and screenshot viewer |
 
 Preview locally with `python3 -m http.server 8080`, then open http://localhost:8080
+
+Visits are counted by [GoatCounter](https://saptam.goatcounter.com), without cookies. Local previews are not counted. Links with `data-goatcounter-click` count clicks. Add `?campaign=name` to a shared link to see its visits separately.
